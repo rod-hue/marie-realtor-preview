@@ -101,7 +101,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 
 /* final reveal */
 .reveal-wrap{position:absolute;inset:0;pointer-events:none}
-.reveal-wrap .wrap{height:100%;display:grid;grid-template-columns:1.15fr .85fr;align-items:end}
+.reveal-wrap .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}
 .name-block{align-self:center;padding-bottom:4vh}
 .name-block .eyebrow{opacity:0}
 .nm-script{font-family:var(--script);font-size:clamp(3.2rem,7vw,6.6rem);color:var(--gold2);line-height:1;margin:.6rem 0 -.6rem .2rem;display:block}
@@ -110,11 +110,11 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .nm-sub{margin-top:1.4rem;font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;opacity:0}
 .mbr{display:none}
 .nm-cta{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;pointer-events:auto}
-.portrait{position:relative;height:100vh;align-self:end;display:flex;justify-content:center;align-items:flex-end}
-.portrait .halo{position:absolute;bottom:10%;left:50%;width:min(64vh,40vw);aspect-ratio:1;transform:translateX(-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,rgba(230,207,159,.38),rgba(200,163,95,.08) 55%,transparent 70%);opacity:0}
-.portrait .ring{position:absolute;bottom:17%;left:50%;width:min(56vh,34vw);aspect-ratio:1;transform:translateX(-50%) scale(.6);border-radius:50%;border:1px solid rgba(230,207,159,.55);opacity:0}
-.portrait img{position:relative;height:94%;width:auto;object-fit:contain;object-position:bottom;transform:translateY(40%) scale(.9);opacity:0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
-.sig-badge{position:absolute;right:4%;top:24%;padding:.9rem 1.1rem;border:1px solid var(--line);background:rgba(11,18,32,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;opacity:0;transform:translateY(20px)}
+.portrait{position:relative;height:100vh;align-self:end;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
+.portrait .halo{position:absolute;bottom:10%;left:50%;width:min(92vh,58vw);aspect-ratio:1;transform:translateX(-50%) scale(.4);border-radius:50%;background:radial-gradient(circle,rgba(230,207,159,.38),rgba(200,163,95,.08) 55%,transparent 70%);opacity:0}
+.portrait .ring{position:absolute;bottom:14%;left:50%;width:min(74vh,46vw);aspect-ratio:1;transform:translateX(-50%) scale(.6);border-radius:50%;border:1px solid rgba(230,207,159,.55);opacity:0}
+.portrait img{position:relative;height:calc(100vh - 96px);width:auto;max-width:none;flex:none;object-fit:contain;object-position:bottom;transform:translateY(40%) scale(.9);opacity:0;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.sig-badge{display:none;position:absolute;right:0;top:46%;z-index:2;padding:.9rem 1.1rem;border:1px solid var(--line);background:rgba(11,18,32,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;opacity:0;transform:translateY(20px)}
 .sig-badge b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:.02em;text-transform:none;color:var(--gold2);font-weight:500}
 
 /* ---------- marquee ---------- */
@@ -289,16 +289,26 @@ footer{background:#070C16;padding:4rem 0 2.4rem;font-size:.84rem;color:var(--mut
 .mcta{display:none}
 
 @media (max-width:1300px){.rail{display:none}}
+/* landscape screens keep name + portrait side by side */
+@media (max-width:1100px) and (min-aspect-ratio:1/1){
+  .nm-big{font-size:clamp(3.4rem,9vw,7rem)}.nm-script{font-size:clamp(2.6rem,6vw,4.6rem)}
+  .nm-sub{font-size:.7rem;letter-spacing:.24em}
+  .reveal-wrap .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+}
+/* portrait screens (phones, tablets upright): name on top, portrait below the buttons */
+@media (max-aspect-ratio:1/1){
+  .reveal-wrap .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start}
+  .name-block{align-self:start;padding:13vh 0 0;text-align:center;position:relative;z-index:2}
+  .nm-cta{justify-content:center}
+  .portrait{height:min(58vh,calc(100vh - 380px));position:absolute;left:0;right:0;bottom:0}
+  .portrait img{height:100%}
+  .portrait .ring{width:min(70vw,52vh)}.portrait .halo{width:min(90vw,64vh)}
+}
 @media (max-width:1000px){
   .links,.nav-cta{display:none}.burger{display:grid}
   .feat-head,.af,.nash,.ab,.ct{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:1fr 1fr}
   .svc{min-height:340px}.svc p{max-height:12em;opacity:1}
-  .reveal-wrap .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start}
-  .name-block{align-self:start;padding:15vh 0 0;text-align:center;position:relative;z-index:2}
-  .nm-cta{justify-content:center}
-  .portrait{height:62vh;position:absolute;left:0;right:0;bottom:0}
-  .sig-badge{display:none}
   .rail{display:none}
   .ab-photo{max-width:520px}
 }
@@ -314,6 +324,7 @@ footer{background:#070C16;padding:4rem 0 2.4rem;font-size:.84rem;color:var(--mut
   .ab-photo .stamp{right:-6px;width:104px;height:104px}
   .nm-big{font-size:clamp(3.6rem,19vw,6rem)}
   .mbr{display:inline}.nm-sub .dot{display:none}.nm-sub{line-height:2}
+  .nm-cta{display:none}.name-block{padding-top:12vh}
   .b-side{bottom:12vh}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:.5rem;transform:translateY(140%);transition:transform .6s var(--ease)}
   .mcta.show{transform:none}
@@ -390,7 +401,7 @@ footer{background:#070C16;padding:4rem 0 2.4rem;font-size:.84rem;color:var(--mut
           <div class="eyebrow" id="rvEye">Your Nashville Realtor®</div>
           <span class="nm-script" id="rvScript" style="opacity:0">Marie</span>
           <span class="nm-big" id="rvBig" aria-label="Morris"></span>
-          <div class="nm-sub" id="rvSub">Charlisha Morris <span class="dot">&nbsp;·&nbsp;</span><br class="mbr">William Wilson Homes</div>
+          <div class="nm-sub" id="rvSub">Charlisha Morris <span class="dot">&nbsp;·&nbsp;</span><br class="mbr">William Wilson Homes<br><span class="gold">Buy · Sell · Lease · Invest<span class="dot"> &nbsp;|&nbsp; </span><br class="mbr">Nashville, TN</span></div>
           <div class="nm-cta" id="rvCta">
             <a class="btn btn-gold" href="https://calendly.com/marietherealtorr" target="_blank" rel="noopener">Book a Consultation</a>
             <a class="btn btn-line" href="#featured">View Listings</a>
@@ -661,7 +672,9 @@ function load(i){return new Promise(r=>{const im=new Image();im.decoding='async'
   size();loader.classList.add('done');
   for(let i=0;i<N;i++){if(!frames[i])await load(i)}
 })();
-addEventListener('resize',size);
+addEventListener('resize',()=>{size();fitPortrait()});
+function fitPortrait(){const pt=document.querySelector('.portrait'),nb=document.querySelector('.name-block');if(innerWidth/innerHeight>1){pt.style.height='';return}const vis=[...nb.children].filter(e=>getComputedStyle(e).display!=='none');const b=Math.max(...vis.map(e=>e.offsetTop+e.offsetHeight));pt.style.height=Math.max(innerHeight*.42,innerHeight-b-12)+'px'}
+addEventListener('load',fitPortrait);document.fonts&&document.fonts.ready.then(fitPortrait);
 
 // ---- scroll timeline ----
 const tour=document.getElementById('tour');
@@ -704,7 +717,7 @@ function onScroll(){
   rail.style.opacity=1-seg(prog,.74,.8);counter.style.opacity=1-seg(prog,.74,.8);
   // nav / mobile cta
   document.getElementById('nav').classList.toggle('solid',scrollY>innerHeight*.5&&prog>=.999||r.bottom<innerHeight*.2);
-  document.getElementById('mcta').classList.toggle('show',r.bottom<innerHeight*.5);
+  document.getElementById('mcta').classList.toggle('show',r.bottom<innerHeight*.5||prog>.93);
 }
 addEventListener('scroll',onScroll,{passive:true});
 (function tick(){cur+= (target-cur)*.14; if(Math.abs(target-cur)<.01)cur=target; draw(); requestAnimationFrame(tick)})();
