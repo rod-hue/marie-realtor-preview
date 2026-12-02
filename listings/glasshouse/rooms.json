@@ -1,0 +1,137 @@
+{
+ "slug": "glasshouse",
+ "rooms": [
+  {
+   "id": "entry",
+   "clip": 7578548,
+   "start": 0,
+   "end": 7.5,
+   "sweep": 90,
+   "frames": 64
+  },
+  {
+   "id": "great",
+   "clip": 7578546,
+   "start": 0,
+   "end": 20.5,
+   "sweep": 180,
+   "frames": 64
+  },
+  {
+   "id": "living",
+   "clip": 7578545,
+   "start": 0,
+   "end": 11.2,
+   "sweep": 140,
+   "frames": 64
+  },
+  {
+   "id": "kitchen",
+   "clip": 7578540,
+   "start": 0,
+   "end": 15.5,
+   "sweep": 160,
+   "frames": 64
+  },
+  {
+   "id": "dining",
+   "clip": 7578552,
+   "start": 0,
+   "end": 12,
+   "sweep": 120,
+   "frames": 64
+  },
+  {
+   "id": "lounge",
+   "clip": 7578554,
+   "start": 0,
+   "end": 10,
+   "sweep": 150,
+   "frames": 64
+  },
+  {
+   "id": "nook",
+   "clip": 7578542,
+   "start": 0,
+   "end": 12.2,
+   "sweep": 120,
+   "frames": 64
+  },
+  {
+   "id": "bar",
+   "clip": 7578549,
+   "start": 0,
+   "end": 23.5,
+   "sweep": 200,
+   "frames": 64
+  },
+  {
+   "id": "patio",
+   "clip": 7578555,
+   "start": 0,
+   "end": 10.7,
+   "sweep": 100,
+   "frames": 64
+  },
+  {
+   "id": "suite",
+   "clip": 7578550,
+   "start": 0,
+   "end": 15.9,
+   "sweep": 180,
+   "frames": 64
+  },
+  {
+   "id": "bath",
+   "clip": 7578551,
+   "start": 0,
+   "end": 15.5,
+   "sweep": 160,
+   "frames": 64
+  },
+  {
+   "id": "landing",
+   "clip": 7578544,
+   "start": 0,
+   "end": 11.5,
+   "sweep": 120,
+   "frames": 64
+  },
+  {
+   "id": "study",
+   "clip": 7578535,
+   "start": 0,
+   "end": 12.3,
+   "sweep": 110,
+   "frames": 64
+  },
+  {
+   "id": "garden",
+   "clip": 7578536,
+   "start": 0,
+   "end": 9.7,
+   "sweep": 120,
+   "frames": 64
+  }
+ ],
+ "loops": [
+  {
+   "id": "arrival-loop",
+   "clip": 7578543,
+   "start": 0,
+   "end": 15
+  }
+ ],
+ "stills": [
+  {
+   "id": "arrival",
+   "clip": 7578541,
+   "t": 1.2
+  },
+  {
+   "id": "hero",
+   "clip": 7578543,
+   "t": 3
+  }
+ ]
+}

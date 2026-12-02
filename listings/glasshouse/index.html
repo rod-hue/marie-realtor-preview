@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Glasshouse Residence | Interactive Tour | Marie the Realtor</title>
+<meta name="description" content="Walk through the Glasshouse Residence room by room. Presented by Charlisha “Marie” Morris, Realtor®, William Wilson Homes, Nashville.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:image" content="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@300;400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/listing.css">
+</head>
+<body>
+
+<section class="tour" aria-label="Interactive tour">
+  <!-- top bar -->
+  <div class="bar">
+    <div class="name"><b>The Glasshouse Residence</b><span>Nashville, Tennessee</span></div>
+    <div class="tabs glass" role="tablist">
+      <button class="on" data-v="residence">Residence</button>
+      <button data-v="floors">Floors</button>
+      <button data-v="arrival">Arrival</button>
+    </div>
+    <div class="right">
+      <a class="agent glass" href="../../#featured"><img src="../../assets/img/marie-portrait.webp" alt=""><span>Marie Morris<small>Realtor®</small></span></a>
+      <a class="pill pill-gold" href="https://calendly.com/marietherealtorr" target="_blank" rel="noopener">Book a viewing</a>
+    </div>
+  </div>
+
+  <!-- RESIDENCE -->
+  <div class="view on" id="v-res">
+    <div class="res-media"><video src="arrival-loop.mp4" poster="hero.webp" autoplay muted loop playsinline></video></div>
+    <div class="res-shade"></div>
+    <div class="res-copy">
+      <div>
+        <span class="chip"><i></i>Showcase listing preview</span>
+        <h1>The Glass<em>house</em></h1>
+        <p>Glass, white oak and light from every side. Pick a level, lift the roof and walk straight into any room.</p>
+        <div class="res-stats">
+          <div><b>5</b><small>Beds</small></div><div><b>5.5</b><small>Baths</small></div><div><b>5,860</b><small>Sq Ft</small></div><div><b>0.6</b><small>Acres</small></div>
+        </div>
+      </div>
+      <div class="res-actions">
+        <div class="price">$2,450,000</div>
+        <div class="row">
+          <button class="pill pill-white" data-go="floors">Explore the floors</button>
+          <button class="pill pill-line" data-go="arrival">Arrival</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOORS -->
+  <div class="view" id="v-floors">
+    <div class="site" style="--site-img:url(hero.webp)"></div>
+    <div class="compass glass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1l5 13-5-3-5 3z" fill="#F6F1E7"/></svg></div>
+    <div class="scene"></div>
+    <div class="floors"></div>
+    <div class="hcard glass"></div>
+    <div class="rlist glass"></div>
+    <div class="rbar glass">
+      <button class="back">☰ &nbsp;Room list</button>
+      <div class="meta"><div class="num">01</div><div style="min-width:0"><div class="lvl">Ground level · Room</div><div class="ttl">Room</div><div class="dsc"></div></div></div>
+      <div class="acts"><button class="pill pill-white" id="walk">Walk inside</button><a class="pill pill-line" href="https://calendly.com/marietherealtorr" target="_blank" rel="noopener">Book a viewing</a></div>
+    </div>
+  </div>
+
+  <!-- ARRIVAL -->
+  <div class="view" id="v-arr">
+    <div class="arr-media"><img src="arrival.webp" alt="The Glasshouse Residence from the garden"></div>
+    <div class="arr-shade"></div>
+    <div class="arr-copy">
+      <button class="back" data-go="residence">← Residence</button>
+      <h2>Arrival <span>The Glasshouse</span></h2>
+      <div class="cards" id="arr-cards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM VIEWER -->
+<div class="viewer" role="dialog" aria-modal="true" aria-label="Room view">
+  <div class="bd"></div>
+  <div class="vcard glass">
+    <div class="vstage">
+      <canvas></canvas>
+      <div class="dial"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="rgba(11,18,32,.45)" stroke="rgba(246,241,231,.5)" stroke-width="1.5"/><path class="wedge" fill="rgba(246,241,231,.85)"/><circle cx="27" cy="27" r="3" fill="#0B1220"/></svg><div><b>0°</b><small>of 180° · live view</small></div></div>
+      <button class="vx" aria-label="Close">✕</button>
+      <button class="vnav l" aria-label="Previous room">‹</button>
+      <button class="vnav r" aria-label="Next room">›</button>
+      <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="#F6F1E7" stroke-width="1.5"><path d="M8 13V5.5a1.5 1.5 0 013 0V12m0-1.5v-2a1.5 1.5 0 013 0V12m0-1a1.5 1.5 0 013 0v1m0 0a1.5 1.5 0 013 0V16a6 6 0 01-6 6h-1.5a6 6 0 01-5-2.7L4.6 15a1.5 1.5 0 012.5-1.7L8 14.5"/></svg>Drag to look around</div>
+      <div class="vload"></div>
+    </div>
+    <div class="vfoot">
+      <div><div class="lvl">Ground level · Room 01</div><h3>Room</h3><p></p></div>
+      <div class="acts"><a class="pill pill-white" href="https://calendly.com/marietherealtorr" target="_blank" rel="noopener">Book a viewing</a><a class="pill pill-line" href="tel:+16152008459">Call Marie</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAILS -->
+<section class="details">
+  <div class="wrap dgrid">
+    <div>
+      <div class="eyebrow">About the residence</div>
+      <h2>Light that <em>lives</em> here.</h2>
+      <p class="lede">A modern retreat wrapped in glass and white oak. The great room opens straight to the garden terrace, the kitchen is built for a crowd, and the primary suite upstairs comes with a soaking tub and a view. This page is a showcase of how every one of Marie’s listings can be toured: tap a level, open any room and look around.</p>
+      <div class="facts">
+        <div><b>$2,450,000</b><small>Offered at</small></div>
+        <div><b>5 / 5.5</b><small>Beds / Baths</small></div>
+        <div><b>5,860</b><small>Square feet</small></div>
+        <div><b>0.6</b><small>Acres</small></div>
+        <div><b>2</b><small>Levels</small></div>
+        <div><b>14</b><small>Rooms to tour</small></div>
+      </div>
+      <ul class="feat">
+        <li>Floor-to-ceiling glass across the great room</li>
+        <li>Chef’s kitchen with oversized island and bar</li>
+        <li>Floating staircase with glass rail</li>
+        <li>Primary suite with freestanding soaking tub</li>
+        <li>Garden terrace with outdoor dining</li>
+        <li>White oak floors throughout</li>
+      </ul>
+    </div>
+    <aside>
+      <div class="acard">
+        <div class="ph"><img src="../../assets/img/marie-portrait.webp" alt="Charlisha “Marie” Morris"><div><div class="script">Marie</div><small>Charlisha Morris, Realtor®</small><small>William Wilson Homes</small></div></div>
+        <p>Want to see it in person? Book a private viewing or ask Marie anything about the home.</p>
+        <a class="pill pill-gold" href="https://calendly.com/marietherealtorr" target="_blank" rel="noopener">Book a private viewing</a>
+        <a class="pill pill-line" href="tel:+16152008459">(615) 200-8459</a>
+        <a class="pill pill-line" href="../../">All of Marie’s homes</a>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap foot"><span>Showcase listing for preview purposes. Equal Housing Opportunity · © 2026 Charlisha Morris, Realtor®</span><span>Designed by <a href="https://leooperations.com" target="_blank" rel="noopener">Leo Operations</a></span></div>
+</section>
+
+<script>
+/* Listing data. Copy this folder for a new listing and edit below.
+   rect = [x, y, w, h] on a 1000 x 720 plan. furn = light furniture outlines: ['r',x,y,w,h] or ['c',cx,cy,r]. */
+window.LISTING = {
+  base: '.',
+  floors: [
+    { id: 'upper',  label: 'Upper',  footprint: [200, 150, 600, 420], zoom: 1.22 },
+    { id: 'ground', label: 'Ground', footprint: [120, 110, 760, 500] }
+  ],
+  rooms: [
+    // ground
+    { id:'entry',   floor:'ground', n:1, name:'Entry hall',      short:'Entry',   desc:'Pivot door and gallery walls',          rect:[430,510,160,100], sweep:90,  frames:64, furn:[['r',470,590,80,8]] },
+    { id:'great',   floor:'ground', n:2, name:'Great room',      short:'Great room', desc:'Double height, glass on two sides',  rect:[400,300,300,210], sweep:180, frames:64, furn:[['r',430,420,140,40,8],['c',620,420,26]] },
+    { id:'living',  floor:'ground', n:3, name:'Living room',     short:'Living',  desc:'Linear fireplace and garden views',      rect:[120,300,280,310], sweep:140, frames:64, furn:[['r',150,470,60,110,8],['c',275,520,30],['r',150,330,210,10]] },
+    { id:'kitchen', floor:'ground', n:4, name:'Chef’s kitchen',  short:'Kitchen', desc:'Oversized island, pro range',            rect:[610,110,270,190], sweep:160, frames:64, furn:[['r',660,190,170,40,6],['r',630,125,230,18]] },
+    { id:'dining',  floor:'ground', n:5, name:'Dining room',     short:'Dining',  desc:'Glass table for twelve',                 rect:[320,110,290,190], sweep:120, frames:64, furn:[['r',380,185,170,40,6],['c',400,170,8],['c',440,170,8],['c',480,170,8],['c',520,170,8],['c',400,240,8],['c',440,240,8],['c',480,240,8],['c',520,240,8]] },
+    { id:'lounge',  floor:'ground', n:6, name:'Garden lounge',   short:'Lounge',  desc:'Reading chairs by the glass',            rect:[120,110,200,190], sweep:150, frames:64, furn:[['c',180,200,24],['c',260,200,24],['c',220,250,16]] },
+    { id:'nook',    floor:'ground', n:7, name:'Breakfast nook',  short:'Nook',    desc:'Morning light on three sides',           rect:[700,300,180,150], sweep:120, frames:64, furn:[['r',740,350,100,50,6]] },
+    { id:'bar',     floor:'ground', n:8, name:'Bar & butler’s pantry', short:'Bar', desc:'Wine wall and waterfall counter',     rect:[700,450,180,160], sweep:200, frames:64, furn:[['r',720,540,140,30,4]] },
+    { id:'patio',   floor:'ground', n:9, name:'Garden terrace',  short:'Terrace', desc:'Outdoor dining off the great room',      rect:[200,22,600,74],   sweep:100, frames:64, outdoor:true, dot:[730,59], furn:[['r',300,45,160,28,6]] },
+    // upper
+    { id:'suite',   floor:'upper', n:1, name:'Primary suite',    short:'Primary suite', desc:'King suite with treetop views',    rect:[200,150,330,250], sweep:180, frames:64, furn:[['r',280,220,150,120,6],['r',260,225,16,30],['r',434,225,16,30]] },
+    { id:'bath',    floor:'upper', n:2, name:'Primary bath',     short:'Bath',    desc:'Freestanding tub, glass shower',         rect:[530,150,270,170], sweep:160, frames:64, furn:[['r',560,200,110,55,26],['r',700,170,80,80,4]] },
+    { id:'landing', floor:'upper', n:3, name:'Stair & landing',  short:'Landing', desc:'Floating stair with glass rail',         rect:[530,320,140,250], sweep:120, frames:64, furn:[['r',560,350,40,8],['r',560,370,40,8],['r',560,390,40,8],['r',560,410,40,8],['r',560,430,40,8],['r',560,450,40,8]] },
+    { id:'garden',  floor:'upper', n:4, name:'Garden room',      short:'Garden rm', desc:'Corner glass over the flower beds',    rect:[670,320,130,250], sweep:120, frames:64, furn:[['c',735,450,22]] },
+    { id:'study',   floor:'upper', n:5, name:'Study',            short:'Study',   desc:'Quiet desk with a view of the hills',    rect:[200,400,330,170], sweep:110, frames:64, furn:[['r',250,470,140,40,4],['c',320,530,14]] }
+  ],
+  arrival: {
+    focus: 54, // horizontal focus (%) so phones crop around the hotspots
+    spots: [
+      { room:'patio',  name:'Garden terrace', desc:'Dinner outside',          x:66, y:69 },
+      { room:'great',  name:'Great room',     desc:'Through the glass',       x:59, y:56 },
+      { room:'lounge', name:'Covered lounge', desc:'Shade by the garden',     x:41, y:64 },
+      { room:'suite',  name:'Primary suite',  desc:'Upstairs, treetop views', x:62, y:34 }
+    ]
+  }
+};
+</script>
+<script src="../../assets/listing.js"></script>
+</body>
+</html>
